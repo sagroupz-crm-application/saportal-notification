@@ -49,6 +49,9 @@ func main() {
 	h := &handler.Handler{DB: pool, Dispatcher: dispatcher, Configs: configs, Actions: actions}
 	stop := dispatcher.Start(ctx, 15*time.Second)
 	defer stop()
+	scheduler := &services.AnniversaryScheduler{DB: pool}
+	stopAnniv := scheduler.Start(ctx, 5*time.Minute)
+	defer stopAnniv()
 
 	srv := &http.Server{
 		Addr: cfg.Addr(), Handler: routes.New(h, jwtm), ReadHeaderTimeout: 5 * time.Second,
