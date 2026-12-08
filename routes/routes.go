@@ -24,6 +24,7 @@ func New(h *handler.Handler, jwtm *services.Manager) http.Handler {
 	mux.Handle("POST /api/v1/notifications/read", authed(http.HandlerFunc(h.MarkRead)))
 	mux.Handle("GET /api/v1/announcements", authed(http.HandlerFunc(h.ListAnnouncements)))
 	mux.Handle("POST /api/v1/announcements", authed(http.HandlerFunc(h.CreateAnnouncement)))
+	mux.Handle("POST /api/v1/announcements/image-sign", authed(http.HandlerFunc(h.SignAnnouncementImage)))
 	mux.Handle("GET /api/v1/announcement-settings", authed(http.HandlerFunc(h.GetAnnouncementSettings)))
 	mux.Handle("PUT /api/v1/announcement-settings", admin(http.HandlerFunc(h.UpdateAnnouncementSettings)))
 	mux.Handle("GET /api/v1/notification-providers", admin(http.HandlerFunc(h.ListProviders)))

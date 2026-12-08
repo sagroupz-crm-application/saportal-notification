@@ -16,6 +16,7 @@ type Handler struct {
 	Dispatcher *services.Dispatcher
 	Configs    *services.ProviderStore
 	Actions    *services.ActionService
+	Blob       *services.Blob // optional — announcement images
 }
 
 // List returns the caller's notifications (?unread=1 to filter).

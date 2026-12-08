@@ -47,6 +47,17 @@ func main() {
 		BatchSize:    cfg.NotificationBatchSize, MaxAttempts: cfg.NotificationMaxAttempts,
 	}
 	h := &handler.Handler{DB: pool, Dispatcher: dispatcher, Configs: configs, Actions: actions}
+	if cfg.BlobBucket != "" {
+		b, err := services.NewBlob(ctx, services.BlobConfig{
+			Endpoint: cfg.BlobEndpoint, Bucket: cfg.BlobBucket, Region: cfg.BlobRegion,
+			AccessKey: cfg.BlobAccessKey, SecretKey: cfg.BlobSecretKey,
+		})
+		if err != nil {
+			slog.Error("blob client failed", "err", err)
+			os.Exit(1)
+		}
+		h.Blob = b
+	}
 	stop := dispatcher.Start(ctx, 15*time.Second)
 	defer stop()
 	scheduler := &services.AnniversaryScheduler{DB: pool}
