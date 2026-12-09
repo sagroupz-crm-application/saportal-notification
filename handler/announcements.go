@@ -19,7 +19,7 @@ import (
 
 var announcementTypes = map[string]bool{
 	"birthday": true, "work_anniversary": true,
-	"appreciation": true, "achievement": true,
+	"appreciation": true, "achievement": true, "general": true,
 }
 
 type announcementRow struct {
@@ -187,8 +187,8 @@ func (h *Handler) CreateAnnouncement(w http.ResponseWriter, r *http.Request) {
 		services.Error(w, r, err)
 		return
 	}
-	if req.Type != "appreciation" && req.Type != "achievement" {
-		services.Error(w, r, services.BadRequest("only appreciation and achievement posts can be created manually"))
+	if req.Type != "appreciation" && req.Type != "achievement" && req.Type != "general" {
+		services.Error(w, r, services.BadRequest("only general, appreciation and achievement posts can be created manually"))
 		return
 	}
 	if len(req.Message) == 0 || len(req.Message) > 1000 {
